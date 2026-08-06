@@ -9,8 +9,4 @@ void terminal_init()
     clear_screen();
 
     print("NechiOS Terminal\n\n");
-
-    char *cmd = "help";
-
-    execute_command(cmd);
 }
