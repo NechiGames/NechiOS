@@ -25,11 +25,11 @@ SECTIONS
 
     .bss : ALIGN(4K)
     {
-        sbss = .;     
+        sbss = .;
         *(.COMMON)
         *(.bss)
         *(.bss.*)
-        ebss = .;    
+        ebss = .;
     }
 
     _kernel_end = .;

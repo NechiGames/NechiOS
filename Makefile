@@ -6,19 +6,12 @@ CFLAGS = -m32 -ffreestanding -c -I.
 LDFLAGS = -m elf_i386 -T linker.ld
 
 ASM_SRC = \
-	multiboot/boot.asm \
-	multiboot/gdt.asm
+	bootloader/multiboot.asm \
+	bootloader/gdt.asm
 
 C_SRC = \
-	kernel/kernel.c \
-	kernel/lib/print.c \
-	kernel/drivers/keyboard/keyboard.c \
-	kernel/lib/string.c \
-	kernel/shell.c \
-	kernel/terminal.c \
-	kernel/command.c \
-	kernel/componentsOS/RESTART/restart.c \
-	kernel/componentsOS/SHUTDOWN/shutdown.c
+	src/kernel.c \
+	src/vga.c
 
 OBJS = $(ASM_SRC:.asm=.o) $(C_SRC:.c=.o)
 
