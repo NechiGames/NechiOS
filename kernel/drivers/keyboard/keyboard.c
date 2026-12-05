@@ -4,11 +4,11 @@
 
 int shift = 0;
 
-// Keymap (w/o shift)
+/// какая та херотень
 static char keymap[128] =
     {
         0,
-        27, // ESC
+        27,
         '1',
         '2',
         '3',
@@ -21,8 +21,8 @@ static char keymap[128] =
         '0',
         '-',
         '=',
-        '\b', // Backspace
-        '\t', // Tab
+        '\b',
+        '\t',
         'q',
         'w',
         'e',
@@ -35,8 +35,8 @@ static char keymap[128] =
         'p',
         '[',
         ']',
-        '\n', // Enter
-        0,    // Ctrl
+        '\n',
+        0,
         'a',
         's',
         'd',
@@ -49,7 +49,7 @@ static char keymap[128] =
         ';',
         '\'',
         '`',
-        0, // Shift
+        0,
         '\\',
         'z',
         'x',
@@ -61,29 +61,29 @@ static char keymap[128] =
         ',',
         '.',
         '/',
-        0, // Shift
+        0,
         '*',
-        0,   // Alt
-        ' ', // Space
+        0,
+        ' ',
 };
 
-// Shift Keymap
+// шифтная херня 
 static char shift_keymap[128] =
     {
         0,
-        27,  // ESC
-        '!', // 1
-        '@', // 2
-        '#', // 3
-        '$', // 4
-        '%', // 5
-        '^', // 6
-        '&', // 7
-        '*', // 8
-        '(', // 9
-        ')', // 0
-        '_', // -
-        '+', // =
+        27,
+        '!',
+        '@',
+        '#',
+        '$',
+        '%',
+        '^',
+        '&',
+        '*',
+        '(',
+        ')', 
+        '_', 
+        '+', 
         '\b',
         '\t',
         'Q',
@@ -129,7 +129,7 @@ static char shift_keymap[128] =
         0,
         ' '};
 
-// inb
+// inb (в общем это херня нужна для чтение сканкодов клавиатуры, очень много заморочек)
 static inline unsigned char inb(unsigned short port)
 {
     unsigned char ret;
@@ -140,7 +140,7 @@ static inline unsigned char inb(unsigned short port)
     return ret;
 }
 
-// Чтение scancode
+// чтение этих скандов клавы
 unsigned char keyboard_get_key(void)
 {
     unsigned char status;
@@ -158,7 +158,7 @@ unsigned char keyboard_get_key(void)
     }
 }
 
- // Перевод в char
+ // все данные скндо идут в виде байтов поэтому типа я сделал вот эту хуету для того чтобы оно переводило это в символы (для того кто это будет читать писал если что)
  char keyboard_get_char(void)
  {
      unsigned char scancode;
@@ -179,7 +179,7 @@ unsigned char keyboard_get_key(void)
              continue;
          }
 
-         // Только key press
+         // хз не помню где то в инете откапал
          if (!(scancode & 0x80))
          {
              char c;
